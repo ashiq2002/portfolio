@@ -1,32 +1,34 @@
 import type { Metadata } from "next";
-import { Inter, Orbitron, Rubik_Glitch, DotGothic16 } from "next/font/google";
+import { Orbitron, Rajdhani, JetBrains_Mono, Rubik_Glitch } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const orbitron = Orbitron({
+  variable: "--font-display",
   subsets: ["latin"],
 });
 
-const orbitron = Orbitron({
-  variable: "--font-orbitron",
+const rajdhani = Rajdhani({
+  variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
 });
 
 const rubikGlitch = Rubik_Glitch({
-  variable: "--font-rubik-glitch",
-  weight: "400",
+  variable: "--font-glitch",
   subsets: ["latin"],
-});
-
-const dotGothic = DotGothic16({
-  variable: "--font-dot-gothic",
   weight: "400",
-  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "MD. ASHIQ HOSSAIN | Flutter & Android Developer",
-  description: "Portfolio of MD. ASHIQ HOSSAIN - Mobile Application Developer specializing in Flutter and Android.",
+  title: "ASHIQ.DEV // Flutter App Developer • Cyber-Anime Portfolio",
+  description:
+    "Portfolio of MD. Ashiq Hossain — Flutter App Developer building high-performance cross-platform mobile apps, real-time gRPC/Pusher systems, and sleek mobile UIs.",
 };
 
 export default function RootLayout({
@@ -35,9 +37,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth">
       <body
-        className={`${inter.variable} ${orbitron.variable} ${rubikGlitch.variable} ${dotGothic.variable} antialiased bg-black text-white`}
+        className={`${rajdhani.variable} ${orbitron.variable} ${jetbrainsMono.variable} ${rubikGlitch.variable} antialiased bg-[#05050a] text-slate-100`}
         suppressHydrationWarning
       >
         {children}
